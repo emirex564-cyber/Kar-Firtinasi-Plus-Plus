@@ -73,6 +73,7 @@ import SpriteKit
     private var sweepIntervalPills: [PillButton] = []
     private let sweepOptions: [Int] = [1, 3, 5, 10]
     private var fullscreenSwitch: ToggleSwitchView?
+    private var snowProfilePills: [PillButton] = []
 
     private var axPill: PillButton?
     private var tipLabel: NSTextField?
@@ -951,6 +952,41 @@ import SpriteKit
         partyStack.addArrangedSubview(treePosRow)
         treePosRow.widthAnchor.constraint(equalTo: partyStack.widthAnchor, constant: -20).isActive = true
 
+        // Ağaç tasarım stüdyosu: boyut, ışık paleti, süs ve tepe yıldızı.
+        let treeDesignRow = NSStackView()
+        treeDesignRow.orientation = .horizontal
+        treeDesignRow.alignment = .centerY
+        treeDesignRow.distribution = .fillEqually
+        treeDesignRow.spacing = 4
+        let treeSizeBtn = PillButton(title: "📏 Boyut", size: 9, weight: .medium, radius: 7, height: 20)
+        treeSizeBtn.onTap = { [weak self, weak treeSizeBtn] in
+            self?.cycleTreeSize()
+            treeSizeBtn?.setTitle("📏 Boyut \(Int(Cfg.treeSizeScale * 100))%")
+        }
+        let treeLightBtn = PillButton(title: "💡 Işık", size: 9, weight: .medium, radius: 7, height: 20)
+        treeLightBtn.onTap = { [weak self, weak treeLightBtn] in
+            self?.cycleTreeLights()
+            let names = ["Sıcak", "Buz", "Şeker", "Renkli"]
+            treeLightBtn?.setTitle("💡 " + names[Cfg.treeLightPalette])
+        }
+        let treeOrnamentBtn = PillButton(title: "🎀 Süs", size: 9, weight: .medium, radius: 7, height: 20)
+        treeOrnamentBtn.onTap = { [weak self, weak treeOrnamentBtn] in
+            self?.cycleTreeOrnaments()
+            let names = ["Küre", "Yıldız", "Büyük"]
+            treeOrnamentBtn?.setTitle("🎀 " + names[Cfg.treeOrnamentStyle])
+        }
+        let treeStarBtn = PillButton(title: "⭐ Tepe", size: 9, weight: .medium, radius: 7, height: 20)
+        treeStarBtn.onTap = { [weak self, weak treeStarBtn] in
+            self?.cycleTreeStar()
+            let names = ["Altın", "Kristal", "Kırmızı", "Yok"]
+            treeStarBtn?.setTitle("⭐ " + names[Cfg.treeStarStyle])
+        }
+        for button in [treeSizeBtn, treeLightBtn, treeOrnamentBtn, treeStarBtn] {
+            treeDesignRow.addArrangedSubview(button)
+        }
+        partyStack.addArrangedSubview(treeDesignRow)
+        treeDesignRow.widthAnchor.constraint(equalTo: partyStack.widthAnchor, constant: -20).isActive = true
+
         // 圣诞伙伴团总开关 + 6 位角色自由留/加增减胶囊（点 − 移出 / 点中切留去 / 点 + 增员）
         let pupRow = NSStackView()
         pupRow.orientation = .horizontal
@@ -1004,6 +1040,40 @@ import SpriteKit
         partyStack.addArrangedSubview(buddyRowsStack)
         buddyRowsStack.widthAnchor.constraint(equalTo: partyStack.widthAnchor, constant: -20).isActive = true
 
+        // Sezonluk etkinlikler ve kısa mini oyunlar.
+        let eventRowOne = NSStackView()
+        eventRowOne.orientation = .horizontal
+        eventRowOne.distribution = .fillEqually
+        eventRowOne.spacing = 4
+        let nightBtn = PillButton(title: "🌙 Noel Gecesi", size: 9.5, weight: .semibold,
+                                  bg: PanelTheme.accentGold.withAlphaComponent(0.24), radius: 8, height: 23)
+        nightBtn.onTap = { [weak self] in self?.toggleHolidayNight() }
+        let globeBtn = PillButton(title: "🔮 Kar Küresi", size: 9.5, weight: .semibold,
+                                  bg: PanelTheme.accentCyan.withAlphaComponent(0.22), radius: 8, height: 23)
+        globeBtn.onTap = { [weak self] in self?.toggleSnowGlobe() }
+        let helperBtn = PillButton(title: "🧝 Yardımcı çağır", size: 9.2, weight: .medium, radius: 8, height: 23)
+        helperBtn.onTap = { [weak self] in self?.summonHolidayHelper() }
+        for button in [nightBtn, globeBtn, helperBtn] { eventRowOne.addArrangedSubview(button) }
+        partyStack.addArrangedSubview(eventRowOne)
+        eventRowOne.widthAnchor.constraint(equalTo: partyStack.widthAnchor, constant: -20).isActive = true
+
+        let eventRowTwo = NSStackView()
+        eventRowTwo.orientation = .horizontal
+        eventRowTwo.distribution = .fillEqually
+        eventRowTwo.spacing = 4
+        let giftGameBtn = PillButton(title: "🎁 Hediye Avı", size: 9.5, weight: .semibold,
+                                     bg: PanelTheme.accentMint.withAlphaComponent(0.24), radius: 8, height: 23)
+        giftGameBtn.onTap = { [weak self] in self?.startGiftHunt() }
+        let snowGameBtn = PillButton(title: "❄️ Kartopu Oyunu", size: 9.5, weight: .semibold,
+                                     bg: PanelTheme.accentCyan.withAlphaComponent(0.22), radius: 8, height: 23)
+        snowGameBtn.onTap = { [weak self] in self?.startSnowballChallenge() }
+        let festivalBtn = PillButton(title: "✨ Kış Festivali", size: 9.5, weight: .semibold,
+                                     bg: PanelTheme.accentViolet.withAlphaComponent(0.24), radius: 8, height: 23)
+        festivalBtn.onTap = { [weak self] in self?.startWinterFestival() }
+        for button in [giftGameBtn, snowGameBtn, festivalBtn] { eventRowTwo.addArrangedSubview(button) }
+        partyStack.addArrangedSubview(eventRowTwo)
+        eventRowTwo.widthAnchor.constraint(equalTo: partyStack.widthAnchor, constant: -20).isActive = true
+
         leftCol.addArrangedSubview(partyCard)
         partyCard.widthAnchor.constraint(equalTo: leftCol.widthAnchor).isActive = true
 
@@ -1030,6 +1100,23 @@ import SpriteKit
             weatherStack.trailingAnchor.constraint(equalTo: weatherCard.trailingAnchor),
         ])
         weatherStack.addArrangedSubview(makeLabel("🌨️ Kar ayarları", size: 11, weight: .bold, color: PanelTheme.accentGold))
+
+        let profileRow = NSStackView()
+        profileRow.orientation = .horizontal
+        profileRow.distribution = .fillEqually
+        profileRow.spacing = 4
+        snowProfilePills.removeAll()
+        for (idx, name) in ["Hafif", "Normal", "Yoğun", "Tipi"].enumerated() {
+            let pill = PillButton(title: name, size: 9.2, weight: .medium,
+                                  bg: NSColor(calibratedWhite: 1, alpha: 0.05),
+                                  activeBg: PanelTheme.accentCyan.withAlphaComponent(0.42),
+                                  radius: 7, height: 20)
+            pill.onTap = { [weak self] in self?.applySnowProfile(idx) }
+            profileRow.addArrangedSubview(pill)
+            snowProfilePills.append(pill)
+        }
+        weatherStack.addArrangedSubview(profileRow)
+        profileRow.widthAnchor.constraint(equalTo: weatherStack.widthAnchor, constant: -20).isActive = true
 
         let (sfRow, sfSlider, sfBadge) = sliderRow(
             title: "Kar yoğunluğu", min: 40, max: 950, value: Double(Cfg.targetFlakes),
@@ -1397,6 +1484,7 @@ import SpriteKit
 
         snowfallSlider?.doubleValue = Double(Cfg.targetFlakes)
         snowfallBadge?.stringValue = " \(snowfallLabel(Cfg.targetFlakes)) "
+        for (idx, pill) in snowProfilePills.enumerated() { pill.isSelectedState = idx == Cfg.snowfallProfile }
 
         flakeSizeSlider?.doubleValue = Double(Cfg.flakeSizeScale)
         flakeSizeBadge?.stringValue = " \(flakeSizeLabel(Cfg.flakeSizeScale)) "

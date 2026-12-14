@@ -19,10 +19,12 @@ Mac masaüstünüze etkileşimli bir kış ve Noel atmosferi ekler. Kar taneleri
 - **Noel ağaçları:** Dock kenarlarına veya ekranın altına ağaç yerleştirin, yeni ağaç ekleyin, ağaçları temizleyin ve üç farklı ağaç görünümü arasında geçiş yapın. Karakterler ve Noel Baba hediyeleri ağaçlara asabilir; ağaçlar süslendikçe büyür.
 - **Işık zincirleri:** Dört renk teması ve ayarlanabilir ışık ritmi.
 - **Noel Baba ve ren geyikleri:** Ekrandan geçen kızak, zil sesleri ve hediye animasyonları.
-- **Müzik kutusu:** Yerleşik Noel müzikleri ve bilgisayarınızdan MP3 / M4A / WAV dosyası ekleme.
+- **Müzik kutusu:** Bilgisayarınızdan MP3 / M4A / WAV dosyası ekleyin.
 - **Noel ekran koruyucusu:** Saat, tarih ve Noel'e kalan günleri gösteren kış temalı ekran.
 - **Pil tasarrufu ve tam ekran algılama:** Animasyon yoğunluğunu azaltın veya tam ekran içeriklerin üzerinde kar yağışını kapatın.
 - **Türkçe arayüz:** Kontrol paneli, bildirimler, hata mesajları, kurulum yönergeleri ve müzik bilgileri Türkçeleştirilmiştir.
+
+> Not: Depo boyutunu makul tutmak için büyük ses dosyaları bu sürüme eklenmemiştir. Müzik kutusuna kendi MP3 / M4A / WAV dosyalarınızı ekleyebilirsiniz.
 
 ## 💻 Sistem gereksinimleri
 

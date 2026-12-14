@@ -1976,6 +1976,71 @@ import SpriteKit
         jinglePill?.isSelectedState = Cfg.jingle
     }
 
+
+    func applySnowProfile(_ index: Int) {
+        guard !scene.isPaused else { return }
+        scene.applySnowProfile(index)
+        snowfallSlider?.doubleValue = Double(Cfg.targetFlakes)
+        snowfallBadge?.stringValue = " \\(snowfallLabel(Cfg.targetFlakes)) "
+        for (idx, pill) in snowProfilePills.enumerated() { pill.isSelectedState = idx == Cfg.snowfallProfile }
+        windSlider?.doubleValue = Double(Cfg.windBias)
+        windBadge?.stringValue = " \\(windLabel(Cfg.windBias)) "
+        driftSlider?.doubleValue = Double(Cfg.driftDepth)
+        driftBadge?.stringValue = " \\(Int(round(Cfg.driftDepth))) pt "
+    }
+
+    func cycleTreeSize() {
+        let sizes: [CGFloat] = [0.75, 1.0, 1.25]
+        let next = sizes.firstIndex(where: { abs($0 - Cfg.treeSizeScale) < 0.01 }).map { ($0 + 1) % sizes.count } ?? 1
+        Cfg.treeSizeScale = sizes[next]
+        scene.rebuildTrees()
+    }
+
+    func cycleTreeLights() {
+        Cfg.treeLightPalette = (Cfg.treeLightPalette + 1) % 4
+        scene.rebuildTrees()
+    }
+
+    func cycleTreeOrnaments() {
+        Cfg.treeOrnamentStyle = (Cfg.treeOrnamentStyle + 1) % 3
+        scene.rebuildTrees()
+    }
+
+    func cycleTreeStar() {
+        Cfg.treeStarStyle = (Cfg.treeStarStyle + 1) % 4
+        scene.rebuildTrees()
+    }
+
+    func toggleHolidayNight() {
+        guard !scene.isPaused else { return }
+        scene.setHolidayNightMode(!Cfg.holidayNightMode)
+    }
+
+    func toggleSnowGlobe() {
+        guard !scene.isPaused else { return }
+        scene.toggleSnowGlobe()
+    }
+
+    func startGiftHunt() {
+        guard !scene.isPaused else { return }
+        scene.startGiftHunt()
+    }
+
+    func startSnowballChallenge() {
+        guard !scene.isPaused else { return }
+        scene.startSnowballChallenge()
+    }
+
+    func startWinterFestival() {
+        guard !scene.isPaused else { return }
+        scene.startWinterFestival()
+    }
+
+    func summonHolidayHelper() {
+        guard !scene.isPaused else { return }
+        scene.summonHolidayHelper()
+    }
+
     @objc func screensChanged() {
         guard let screen = NSScreen.screens.first else { return }
         window.setFrame(screen.frame, display: true)

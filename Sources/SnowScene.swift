@@ -141,6 +141,16 @@ final class SnowScene: SKScene {
 
     var treeRoot = SKNode()
     var cannonRoot = SKNode()
+    let holidayRoot = SKNode()
+    var holidayTargets: [SKLabelNode] = []
+    var holidayGameActive = false
+    var holidayGameKind = 0
+    var holidayGameScore = 0
+    var holidayGameRemaining: CGFloat = 0
+    var holidayGameSpawnAcc: CGFloat = 0
+    var holidayHUD: SKLabelNode?
+    var snowGlobeRoot: SKNode?
+    var snowGlobeVisible = false
     var trees: [ChristmasTree] = []
     var draggedTree: ChristmasTree?
     var treeDownPos = CGPoint.zero
@@ -245,6 +255,8 @@ final class SnowScene: SKScene {
         world.addChild(treeRoot)
         cannonRoot.zPosition = 8.6
         world.addChild(cannonRoot)
+        holidayRoot.zPosition = 28
+        world.addChild(holidayRoot)
         garlandRoot.zPosition = 20
         addChild(garlandRoot)
         resetGround()
@@ -533,6 +545,7 @@ final class SnowScene: SKScene {
             stepBuddies(dt)
         }
         stepMeteor(dt)
+        stepHolidayExtras(dt)
         if !hasFullscreenApp {
             stepDockHoverShake()
         }
@@ -590,7 +603,8 @@ final class SnowScene: SKScene {
         let hitBuddy = buddyAt(m) != nil
         let hitGift = giftAt(m) != nil
         let hitTree = treeAt(m) != nil
-        let capture = dragBall != nil || draggedBuddy != nil || draggedTree != nil || (!overPanel && (hitBall || hitBuddy || hitGift || hitTree))
+        let hitHoliday = holidayGlobeContains(m) || holidayGameTargetAt(m)
+        let capture = dragBall != nil || draggedBuddy != nil || draggedTree != nil || (!overPanel && (hitBall || hitBuddy || hitGift || hitTree || hitHoliday))
         if w.ignoresMouseEvents == capture { w.ignoresMouseEvents = !capture }
     }
 
@@ -621,6 +635,7 @@ final class SnowScene: SKScene {
 
     override func mouseDown(with event: NSEvent) {
         let m = event.location(in: self)
+        if handleHolidayTap(at: m) { return }
         if let buddy = buddyAt(m) {
             removeParachute(buddy, floatAway: false)
             if let ln = buddy.ladderNode { ln.removeFromParent(); buddy.ladderNode = nil }

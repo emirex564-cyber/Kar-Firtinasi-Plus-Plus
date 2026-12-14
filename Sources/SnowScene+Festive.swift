@@ -385,7 +385,7 @@ extension SnowScene {
             let y = dr.maxY + Cfg.dockTopOffset - 1
             let node = makeChristmasTree(scale: 0.72, phase: Double.random(in: 0...2.5))
             node.position = CGPoint(x: x, y: y)
-            node.setScale(0.1)
+            node.setScale(0.1 * Cfg.treeSizeScale)
             treeRoot.addChild(node)
             tr = ChristmasTree(node: node, onDock: true, anchorFrac: frac, baseScale: 0.72, x: x, y: y)
         } else {
@@ -661,14 +661,14 @@ extension SnowScene {
             }
             if abs(tr.currentScale - tr.targetScale) > 0.002 {
                 tr.currentScale += (tr.targetScale - tr.currentScale) * scaleBlend
-                tr.node.setScale(tr.currentScale)
+                tr.node.setScale(tr.currentScale * Cfg.treeSizeScale)
             }
         }
     }
 
     func makeChristmasTree(scale: CGFloat, phase: Double) -> SKNode {
         let root = SKNode()
-        root.setScale(scale)
+        root.setScale(scale * Cfg.treeSizeScale)
 
         func addShape(_ s: SKShapeNode, fill: NSColor, stroke: NSColor = .clear, lw: CGFloat = 0, z: CGFloat = 0) {
             s.fillColor = fill
@@ -777,27 +777,32 @@ extension SnowScene {
             root.addChild(se)
         }
 
-        // 树顶金色五角星（微闪呼吸动画）
-        let starPath = CGMutablePath()
-        let starCenter = CGPoint(x: 0, y: 76)
-        for i in 0..<10 {
-            let angle = CGFloat(i) * .pi / 5.0 - .pi / 2.0
-            let r: CGFloat = i.isMultiple(of: 2) ? 7.2 : 3.2
-            let pt = CGPoint(x: starCenter.x + cos(angle) * r, y: starCenter.y - sin(angle) * r)
-            if i == 0 { starPath.move(to: pt) } else { starPath.addLine(to: pt) }
+        // Kullanıcı tarafından seçilebilen ağaç tepesi: altın yıldız, buz kristali, kırmızı yıldız veya kapalı.
+        if Cfg.treeStarStyle != 3 {
+            let points = Cfg.treeStarStyle == 1 ? 8 : 5
+            let starPath = CGMutablePath()
+            let starCenter = CGPoint(x: 0, y: 76)
+            for i in 0..<(points * 2) {
+                let angle = CGFloat(i) * .pi / CGFloat(points) - .pi / 2.0
+                let r: CGFloat = i.isMultiple(of: 2) ? 7.2 : 3.2
+                let pt = CGPoint(x: starCenter.x + cos(angle) * r, y: starCenter.y - sin(angle) * r)
+                if i == 0 { starPath.move(to: pt) } else { starPath.addLine(to: pt) }
+            }
+            starPath.closeSubpath()
+            let star = SKShapeNode(path: starPath)
+            star.fillColor = Cfg.treeStarStyle == 1
+                ? NSColor(calibratedRed: 0.72, green: 0.94, blue: 1.0, alpha: 1)
+                : (Cfg.treeStarStyle == 2 ? .systemRed : treePalette.star)
+            star.strokeColor = NSColor(red: 1.0, green: 0.95, blue: 0.65, alpha: 0.9)
+            star.lineWidth = 0.8
+            star.zPosition = 2.5
+            root.addChild(star)
+            let pulse = SKAction.repeatForever(.sequence([
+                .scale(to: 1.14, duration: 0.9),
+                .scale(to: 0.94, duration: 0.9)
+            ]))
+            star.run(.sequence([.wait(forDuration: phase), pulse]))
         }
-        starPath.closeSubpath()
-        let star = SKShapeNode(path: starPath)
-        star.fillColor = treePalette.star
-        star.strokeColor = NSColor(red: 1.0, green: 0.95, blue: 0.65, alpha: 0.9)
-        star.lineWidth = 0.8
-        star.zPosition = 2.5
-        root.addChild(star)
-        let pulse = SKAction.repeatForever(.sequence([
-            .scale(to: 1.14, duration: 0.9),
-            .scale(to: 0.94, duration: 0.9)
-        ]))
-        star.run(.sequence([.wait(forDuration: phase), pulse]))
 
         // 彩球小灯装饰
         let bulbs: [(CGFloat, CGFloat, NSColor)] = [
@@ -808,8 +813,29 @@ extension SnowScene {
             (9, 41, treePalette.ornaments[4]),
             (0, 56, treePalette.ornaments[5]),
         ]
-        for (i, (bx, by, col)) in bulbs.enumerated() {
-            let dot = SKShapeNode(circleOfRadius: 2.3)
+        let lightPalettes: [[NSColor]] = [
+            [NSColor(calibratedRed: 1.0, green: 0.28, blue: 0.24, alpha: 1), NSColor(calibratedRed: 1.0, green: 0.82, blue: 0.25, alpha: 1), NSColor(calibratedRed: 0.26, green: 0.86, blue: 0.55, alpha: 1), NSColor(calibratedRed: 0.36, green: 0.70, blue: 1.0, alpha: 1)],
+            [NSColor(calibratedRed: 0.72, green: 0.94, blue: 1.0, alpha: 1), NSColor(calibratedRed: 0.28, green: 0.78, blue: 0.98, alpha: 1), .white],
+            [NSColor(calibratedRed: 1.0, green: 0.22, blue: 0.24, alpha: 1), .white],
+            [.systemRed, .systemOrange, .systemYellow, .systemGreen, .systemBlue, .systemPurple]
+        ]
+        let selectedLights = lightPalettes[Cfg.treeLightPalette % lightPalettes.count]
+        for (i, (bx, by, _)) in bulbs.enumerated() {
+            let col = selectedLights[i % selectedLights.count]
+            let dot: SKShapeNode
+            if Cfg.treeOrnamentStyle == 1 {
+                let ornamentPath = CGMutablePath()
+                for point in 0..<10 {
+                    let angle = CGFloat(point) * .pi / 5 - .pi / 2
+                    let radius: CGFloat = point.isMultiple(of: 2) ? 3.5 : 1.7
+                    let p = CGPoint(x: cos(angle) * radius, y: sin(angle) * radius)
+                    if point == 0 { ornamentPath.move(to: p) } else { ornamentPath.addLine(to: p) }
+                }
+                ornamentPath.closeSubpath()
+                dot = SKShapeNode(path: ornamentPath)
+            } else {
+                dot = SKShapeNode(circleOfRadius: Cfg.treeOrnamentStyle == 2 ? 3.2 : 2.3)
+            }
             dot.fillColor = col
             dot.strokeColor = .clear
             dot.position = CGPoint(x: bx, y: by)
@@ -817,7 +843,7 @@ extension SnowScene {
             root.addChild(dot)
             if let bt = bulbTex {
                 let g = SKSpriteNode(texture: bt)
-                g.size = CGSize(width: 11, height: 11)
+                g.size = CGSize(width: Cfg.treeOrnamentStyle == 2 ? 14 : 11, height: Cfg.treeOrnamentStyle == 2 ? 14 : 11)
                 g.color = col
                 g.colorBlendFactor = 1.0
                 g.alpha = 0.72
@@ -831,6 +857,14 @@ extension SnowScene {
                 ]))
                 g.run(.sequence([.wait(forDuration: phase + Double(i) * 0.22), tw]))
             }
+        }
+        if Cfg.treeSwayEnabled {
+            let sway = SKAction.repeatForever(.sequence([
+                .rotate(toAngle: 0.025, duration: 1.8),
+                .rotate(toAngle: -0.025, duration: 1.8),
+                .rotate(toAngle: 0, duration: 1.0)
+            ]))
+            root.run(.sequence([.wait(forDuration: phase * 0.3), sway]), withKey: "tree-sway")
         }
         return root
     }

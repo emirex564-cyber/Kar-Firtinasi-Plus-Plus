@@ -54,6 +54,13 @@ enum Cfg {
     static var christmasTreesEnabled = true  // Dock / 屏幕底部圣诞树装饰开关
     static var christmasTreePlacement = 2    // Varsayılan: Dock + ekran altı
     static var christmasTreeStyle = 0       // 0 klasik yeşil, 1 buz mavisi, 2 altın
+    static var treeSizeScale: CGFloat = 1.0
+    static var treeLightPalette = 0          // 0 sıcak, 1 buz, 2 şeker, 3 gökkuşağı
+    static var treeOrnamentStyle = 0         // 0 yuvarlak, 1 yıldız, 2 büyük küre
+    static var treeStarStyle = 0             // 0 altın, 1 kar kristali, 2 kırmızı, 3 yıldızsız
+    static var treeSwayEnabled = true
+    static var snowfallProfile = 1
+    static var holidayNightMode = false
 
     static var showOverFullscreen = true     // 在全屏应用上方下雪
     static var saveBattery = false           // 省电模式（降帧并减少雪花数）

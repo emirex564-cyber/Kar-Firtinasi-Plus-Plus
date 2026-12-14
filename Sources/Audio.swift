@@ -169,7 +169,7 @@ import AVFoundation
             }
         }
         if tracks.isEmpty {
-            tracks.append(Track(title: "Yerleşik müzik dosyası bulunamadı", subtitle: "make-app.sh dosyasını çalıştırın veya “+ Müzik ekle” düğmesine tıklayın", url: nil, isBuiltIn: true))
+            tracks.append(Track(title: "Müzik eklenmedi", subtitle: "make-app.sh dosyasını çalıştırın veya “+ Müzik ekle” düğmesine tıklayın", url: nil, isBuiltIn: true))
         }
         if let paths = UserDefaults.standard.stringArray(forKey: savedURLsKey) {
             for p in paths where FileManager.default.fileExists(atPath: p) {

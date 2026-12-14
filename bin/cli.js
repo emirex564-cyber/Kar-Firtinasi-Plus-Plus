@@ -98,7 +98,7 @@ if (require.main === module) {
     if (fs.existsSync(binary)) fs.rmSync(binary);
     build();
     console.log("❄︎  Yeniden derlendi. Kar yağışını başlatmak için `kar-firtinasi` komutunu çalıştırın.");
-  } else fail(`Bilinmeyen komut:${cmd}\nKullanım: kar-firtinasi [start|stop|app|rebuild]`);
+  } else fail(`Bilinmeyen komut: ${cmd}\nKullanım: kar-firtinasi [start|stop|app|rebuild]`);
 }
 
 module.exports = { isNewerVersion };

@@ -1,0 +1,37 @@
+{
+  "name": "kar-firtinasi-plus-plus",
+  "version": "1.7.0",
+  "description": "Kar Fırtınası++ (SnowTale) — macOS için Türkçe, etkileşimli kar yağışı, Noel ağaçları ve masaüstü karakterleri.",
+  "bin": {
+    "kar-firtinasi": "bin/cli.js",
+    "snowtale": "bin/cli.js",
+    "winter-is-coming": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "Sources/",
+    "assets/",
+    "build.sh",
+    "make-app.sh",
+    "make-dmg.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "snowtale",
+    "snow",
+    "macos",
+    "desktop",
+    "desktop-pet",
+    "christmas",
+    "spritekit",
+    "swift"
+  ],
+  "license": "MIT"
+}

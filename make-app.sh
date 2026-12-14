@@ -48,10 +48,10 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 	<key>CFBundleVersion</key>
 	<string>1.7.0</string>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>tr_TR</string>
+	<string>tr</string>
 	<key>CFBundleLocalizations</key>
 	<array>
-		<string>tr_TR</string>
+		<string>tr</string>
 	</array>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>

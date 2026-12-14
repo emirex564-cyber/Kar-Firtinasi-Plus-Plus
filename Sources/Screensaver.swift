@@ -430,7 +430,7 @@ final class AuroraClockOverlayView: NSView {
         let month = comps.month ?? 12
         let day = comps.day ?? 1
         if month == 12 && day == 24 { return "🎄 Noel arifeniz kutlu olsun · Sessiz Gece" }
-        if month == 12 && day == 25 { return "🎄 Mutlu Noeller · Merry Christmas" }
+        if month == 12 && day == 25 { return "🎄 Mutlu Noeller!" }
         let year = comps.year ?? 2026
         let targetYear = (month == 12 && day > 25) ? year + 1 : year
         var target = DateComponents(); target.year = targetYear; target.month = 12; target.day = 25

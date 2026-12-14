@@ -137,7 +137,7 @@ drawText("İlk açılışta geliştirici doğrulama uyarısı çıkarsa:", y: 11
          color: NSColor(calibratedRed: 0.98, green: 0.86, blue: 0.50, alpha: 0.98))
 drawText("SnowTale'e sağ tıklayıp Aç'ı seçin; engellenirse Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç yolunu izleyin", y: 88, size: 11.5, weight: .regular,
          color: NSColor(calibratedWhite: 1, alpha: 0.88))
-drawText("Drag SnowTale into Applications to install", y: 38, size: 11.5, weight: .regular,
+drawText("SnowTale'i kurmak için Uygulamalar klasörüne sürükleyin", y: 38, size: 11.5, weight: .regular,
          color: NSColor(calibratedWhite: 1, alpha: 0.56))
 NSGraphicsContext.restoreGraphicsState()
 
@@ -156,7 +156,7 @@ hdiutil create -srcfolder "$STAGING" -volname "$VOL_NAME" -fs HFS+ -fsargs "-c c
 
 MOUNT_DIR=$(hdiutil attach -readwrite -noverify -noautoopen "$RW_DMG" | grep -E '/Volumes/' | awk '{for(i=3;i<=NF;i++) printf "%s%s", $i, (i==NF?"":" ")}')
 VOL_MOUNT_NAME=$(basename "$MOUNT_DIR")
-echo "❄︎ Geçici disk görüntüsü bağlandı：$MOUNT_DIR ($VOL_MOUNT_NAME)"
+echo "❄︎ Geçici disk görüntüsü bağlandı:$MOUNT_DIR ($VOL_MOUNT_NAME)"
 
 osascript <<OSA
 tell application "Finder"
@@ -193,4 +193,4 @@ hdiutil detach "$MOUNT_DIR" >/dev/null
 hdiutil convert "$RW_DMG" -format UDZO -imagekey zlib-level=9 -o "$DMG_FINAL" >/dev/null
 rm -rf "$STAGING" "$RW_DMG" "$BG_PNG"
 
-echo "❄︎ Mac kurulum paketi oluşturuldu：$DMG_FINAL ($(du -h "$DMG_FINAL" | awk '{print $1}'))"
+echo "❄︎ Mac kurulum paketi oluşturuldu:$DMG_FINAL ($(du -h "$DMG_FINAL" | awk '{print $1}'))"

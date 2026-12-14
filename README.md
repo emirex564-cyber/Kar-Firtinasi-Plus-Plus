@@ -88,5 +88,5 @@ Bu proje MIT Lisansı ile dağıtılır. Orijinal SnowTale projesinin lisans ko�
 
 - Orijinal proje: [zeyu-snowtale/SnowTale](https://github.com/zeyu-snowtale/SnowTale)
 - Masaüstü kar yağışı fikri ve temel fizik yaklaşımı: [yike-shi/WINTER_IS_COMING](https://github.com/yike-shi/WINTER_IS_COMING)
-- Yerleşik Noel müzikleri: Kevin MacLeod — [incompetech.com](https://incompetech.com/), Creative Commons Attribution 4.0 (CC BY 4.0).
+- Orijinal SnowTale sürümündeki Noel müziklerinin bestecisi Kevin MacLeod — [incompetech.com](https://incompetech.com/), Creative Commons Attribution 4.0 (CC BY 4.0).
 

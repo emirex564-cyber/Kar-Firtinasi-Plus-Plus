@@ -4,9 +4,9 @@ import Cocoa
 
 enum Cfg {
     static var targetFlakes = 340            // 同时飘落的雪花数量（40...950）
-    static var flakeSizeScale: CGFloat = 1.0 // Kar tanesi boyutu倍率（0.55...1.65）
-    static var windBias: CGFloat = 0         // Rüzgâr yönü ve gücü偏移（-1.0 Sola ... +1.0 Sağa）
-    static var driftDepth: CGFloat = 24      // 底部最大Kar kalınlığı（pt，10...48）
+    static var flakeSizeScale: CGFloat = 1.0 // 雪花大小倍率（0.55...1.65）
+    static var windBias: CGFloat = 0         // 风力风向偏移（-1.0 左风 ... +1.0 右风）
+    static var driftDepth: CGFloat = 24      // 底部最大积雪厚度（pt，10...48）
     static var windowPileMax: CGFloat { max(8, driftDepth * 0.68) }
     static var dockPileMax: CGFloat { max(10, driftDepth * 0.85) }
     static var groundPileMax: CGFloat { driftDepth }
@@ -17,13 +17,13 @@ enum Cfg {
     static let maxClumps = 900               // 同时存在的下落雪团上限
     static let dockPad: CGFloat = 10         // 图标区域两侧延伸至 Dock 顶面圆角边缘
     static let dockTopOffset: CGFloat = -1   // 雪浮在程序坞上方就调小，陷进程序坞里就调大
-    static var intensityFraction: CGFloat {  // 0.0 (Hafif kar 40) ... 1.0 (Tipi 950)
+    static var intensityFraction: CGFloat {  // 0.0 (微雪 40) ... 1.0 (暴雪 950)
         max(0, min(1, CGFloat(targetFlakes - 40) / 910.0))
     }
-    static var fallSpeed: CGFloat {          // 下落速度随雪势联动（Hafif kar 1.15x ... Tipi 3.10x）
+    static var fallSpeed: CGFloat {          // 下落速度随雪势联动（微雪 1.15x ... 暴雪 3.10x）
         1.15 + intensityFraction * 1.95
     }
-    static var gustScale: CGFloat {          // 阵风起伏随雪势联动（Hafif kar 0.75x ... Tipi 1.85x）
+    static var gustScale: CGFloat {          // 阵风起伏随雪势联动（微雪 0.75x ... 暴雪 1.85x）
         0.75 + intensityFraction * 1.10
     }
     static let flakesInFront = true          // 部分最小的雪花落在窗口前面，这样能落到程序坞上
@@ -35,23 +35,23 @@ enum Cfg {
 
     static var snowOnWindows = true          // 窗口顶部积雪
     static var snowOnDock = true             // 程序坞积雪
-    static var dockHoverDropSnow = false     // Dock 图标放大时是否震落 Dock'ta kar与雪球（默认关闭，平滑跟随）
+    static var dockHoverDropSnow = false     // Dock 图标放大时是否震落 Dock 积雪与雪球（默认关闭，平滑跟随）
     static var autoClear = true              // 地面堆满时是否让铲雪车自动出动
     static var snowballsEnabled = true       // 雪球与雪人交互开关
     static var dockBuddyEnabled = true       // 圣诞伙伴团总开关
     static var buddyCounts: [Int] = [1, 1, 1, 1, 1, 1] // 每位伙伴数量：0小狗 / 1企鹅 / 2麋鹿 / 3姜饼人 / 4北极熊 / 5小精灵（各自 0...3）
-    static var plowStyle = 0                 // 0 Klasik sarı / 1 Noel kırmızısı / 2 Zencefilli kurabiye / 3 Buz kristali
-    static var plowSpeedScale: CGFloat = 1.0 // 铲雪小Araç hızı倍率（0.5...2.2）
+    static var plowStyle = 0                 // 0 经典黄 / 1 圣诞红 / 2 姜饼糖 / 3 冰晶雪
+    static var plowSpeedScale: CGFloat = 1.0 // 铲雪小推车速度倍率（0.5...2.2）
     static var plowLivePreview = true        // 调配模式：点击涂装配色时实时预览推车效果
     static let cleanupThreshold: CGFloat = 0.8  // 触发铲雪车的地面堆积程度（0...1）
     static let sweepDuration: CGFloat = 7.0  // 铲雪车走完整个屏幕需要的基准秒数
     static var sweepInterval: CGFloat = 180  // 距上次清扫这么多秒后铲雪车也会自己出来
 
     static var garlandsEnabled = true        // 顶部彩灯串开关
-    static var garlandPreset = 0             // 0 Klasik / 1 Sıcak ışık / 2 Buz mavisi / 3 Şeker
-    static var garlandTwinkle: CGFloat = 0.45 // 闪烁速度（0 Yavaş ... 1 Parti快闪）
+    static var garlandPreset = 0             // 0 经典 / 1 暖光 / 2 冰晶 / 3 糖果
+    static var garlandTwinkle: CGFloat = 0.45 // 闪烁速度（0 慢呼吸 ... 1 派对快闪）
 
-    static var christmasTreesEnabled = true  // Dock ve ekran altı Noel ağacı süsleri
+    static var christmasTreesEnabled = true  // Dock / 屏幕底部圣诞树装饰开关
     static var christmasTreePlacement = 2    // Varsayılan: Dock + ekran altı
     static var christmasTreeStyle = 0       // 0 klasik yeşil, 1 buz mavisi, 2 altın
 

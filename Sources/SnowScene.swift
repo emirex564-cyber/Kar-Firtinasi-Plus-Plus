@@ -1155,7 +1155,7 @@ final class SnowScene: SKScene {
                     poof(b)
                     gone = true
                 } else if b.shooter != nil, let hitSnowman = balls.first(where: { $0 !== b && !$0.falling && $0.decor != nil && hypot(b.x - $0.x, b.y - $0.y) < $0.r + b.r + 4 }) {
-                    // 炮弹雪球砸Orta kar人：震散雪人并爆开雪雾
+                    // 炮弹雪球砸中雪人：震散雪人并爆开雪雾
                     for part in stack(from: base(of: hitSnowman)) {
                         removeDecor(stackOf: part)
                         part.drop(vel: CGVector(dx: rnd(-120, 120), dy: rnd(90, 210)), keepStack: false, burst: true)
@@ -1601,7 +1601,7 @@ final class SnowScene: SKScene {
             dockGlassRect = nil
             return
         }
-        // Dock 尺寸变化（应用放大/打开新应用）：若进入全屏则静默隐藏 Dock'ta kar与雪球，否则按配置震散或平滑保留
+        // Dock 尺寸变化（应用放大/打开新应用）：若进入全屏则静默隐藏 Dock 积雪与雪球，否则按配置震散或平滑保留
         let prevDockPile = dockPile
         if let p = prevDockPile {
             if hasFullscreenApp || autoHiddenOffscreen || t < spaceGraceUntil {
@@ -1611,7 +1611,7 @@ final class SnowScene: SKScene {
                     balls.remove(at: j)
                 }
             } else if Cfg.dockHoverDropSnow || r == nil || !Cfg.snowOnDock {
-                // 震落全部 Dock'ta kar以及停在 Dock 上的所有雪球与雪人（含三层雪人上层球）
+                // 震落全部 Dock 积雪以及停在 Dock 上的所有雪球与雪人（含三层雪人上层球）
                 let shakeVel = Cfg.dockHoverDropSnow ? CGVector(dx: rnd(-70, 70), dy: 210) : .zero
                 for b in balls where !b.falling && !b.dragging && base(of: b).pile === p {
                     removeDecor(stackOf: b)

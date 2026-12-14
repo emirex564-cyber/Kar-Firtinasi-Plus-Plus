@@ -60,7 +60,7 @@ import AVFoundation
         }
     }
 
-    /// 圣诞老人登场专属Canlı钟琴与雪橇铃铛和弦音效
+    /// 圣诞老人登场专属欢快钟琴与雪橇铃铛和弦音效
     func playSantaArrival() {
         let sampleRate = 44100.0
         let duration = 2.4
@@ -70,7 +70,7 @@ import AVFoundation
               let samples = buffer.floatChannelData?[0] else { return }
         buffer.frameLength = frameCount
 
-        // Canlı圣诞钟琴上行琶音 (C5-E5-G5-C6-E6) + 雪橇金铃轻响
+        // 欢快圣诞钟琴上行琶音 (C5-E5-G5-C6-E6) + 雪橇金铃轻响
         let chimeNotes: [(start: Double, dur: Double, freq: Double)] = [
             (0.00, 0.45, 523.25), (0.14, 0.45, 659.25), (0.28, 0.50, 783.99),
             (0.42, 0.65, 1046.50), (0.62, 0.85, 1318.51),
@@ -114,7 +114,7 @@ import AVFoundation
     }
 }
 
-// MARK: - 圣诞音乐播放器（内置 CC-BY 4.0 原声录制曲目 + Müzik ekle音乐导入）
+// MARK: - 圣诞音乐播放器（内置 CC-BY 4.0 原声录制曲目 + 本地音乐导入）
 
 @MainActor final class HolidayPlayer: NSObject, AVAudioPlayerDelegate {
     static let shared = HolidayPlayer()
@@ -147,7 +147,7 @@ import AVFoundation
     ]
 
     static let creditsText = """
-    Yerleşik Noel müzikleri Creative Commons Attribution 4.0 (CC BY 4.0) lisansı altında sunulan eserlerdir:
+    Orijinal SnowTale sürümünde yer alan Noel müziklerinin lisans ve eser bilgileri:
 
     • We Wish You a Merry Christmas
     • Jingle Bells
@@ -158,7 +158,7 @@ import AVFoundation
     Besteci: Kevin MacLeod (incompetech.com)
     Lisans: https://creativecommons.org/licenses/by/4.0/
 
-    Bilgisayarınızdan MP3 / M4A / WAV dosyası eklemek için “+ Müzik ekle” düğmesini kullanabilirsiniz.
+    Bu Türkçe dağıtımda ses dosyaları paketlenmemiştir. Kendi MP3 / M4A / WAV dosyalarınızı “+ Müzik ekle” düğmesiyle içe aktarabilirsiniz.
     """
 
     private override init() {
@@ -169,7 +169,7 @@ import AVFoundation
             }
         }
         if tracks.isEmpty {
-            tracks.append(Track(title: "Müzik dosyası bulunamadı", subtitle: "make-app.sh dosyasını çalıştırın veya “+ Müzik ekle” düğmesini kullanın", url: nil, isBuiltIn: true))
+            tracks.append(Track(title: "Yerleşik müzik dosyası bulunamadı", subtitle: "make-app.sh dosyasını çalıştırın veya “+ Müzik ekle” düğmesine tıklayın", url: nil, isBuiltIn: true))
         }
         if let paths = UserDefaults.standard.stringArray(forKey: savedURLsKey) {
             for p in paths where FileManager.default.fileExists(atPath: p) {

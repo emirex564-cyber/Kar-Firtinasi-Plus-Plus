@@ -674,7 +674,7 @@ import SpriteKit
         root.addArrangedSubview(pairGrid)
         pairGrid.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -26).isActive = true
 
-        // 3. 双栏主体（左 248pt：Noel müzik kutusu + 圣诞Parti伙伴；右 253pt：天气微调 + 铲雪车 + 彩灯全屏）
+        // 3. 双栏主体（左 248pt：圣诞八音盒 + 圣诞派对伙伴；右 253pt：天气微调 + 铲雪车 + 彩灯全屏）
         let columns = NSStackView()
         columns.orientation = .horizontal
         columns.alignment = .top
@@ -689,7 +689,7 @@ import SpriteKit
         leftCol.translatesAutoresizingMaskIntoConstraints = false
         leftCol.widthAnchor.constraint(equalToConstant: 248).isActive = true
 
-        // 3A. Noel müzik kutusu卡片（正版 CC-BY 圣诞音乐 + Emeği geçenler + Müzik ekle导入）
+        // 3A. 圣诞八音盒卡片（正版 CC-BY 圣诞音乐 + 鸣谢 + 本地导入）
         let musicCard = CardView()
         let musicStack = NSStackView()
         musicStack.orientation = .vertical
@@ -885,7 +885,7 @@ import SpriteKit
         partyStack.addArrangedSubview(intervalRow)
         intervalRow.widthAnchor.constraint(equalTo: partyStack.widthAnchor, constant: -20).isActive = true
 
-        // 圣诞树开关 + 增加/逐一Sil按钮 + 位置选项（Dock / 底部 / 全部）
+        // 圣诞树开关 + 增加/逐一清除按钮 + 位置选项（Dock / 底部 / 全部）
         let treeTopRow = NSStackView()
         treeTopRow.orientation = .horizontal
         treeTopRow.alignment = .centerY
@@ -1080,7 +1080,7 @@ import SpriteKit
         rightCol.addArrangedSubview(weatherCard)
         weatherCard.widthAnchor.constraint(equalTo: rightCol.widthAnchor).isActive = true
 
-        // 铲雪小推车自定义卡片（4 款圣诞涂装 + Araç hızı + 清扫间隔）
+        // 铲雪小推车自定义卡片（4 款圣诞涂装 + 推车速度 + 清扫间隔）
         let plowCard = CardView()
         let plowStack = NSStackView()
         plowStack.orientation = .vertical
@@ -1704,7 +1704,7 @@ import SpriteKit
     func showMusicCredits() {
         closeSettings()
         let alert = NSAlert()
-        alert.messageText = "Yerleşik Noel müzikleri ve açık kaynak katkıları"
+        alert.messageText = "Noel müzikleri ve açık kaynak katkıları"
         alert.informativeText = HolidayPlayer.creditsText
         alert.addButton(withTitle: "Tamam")
         activateApp()

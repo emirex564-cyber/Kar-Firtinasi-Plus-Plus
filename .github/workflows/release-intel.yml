@@ -1,0 +1,49 @@
+name: Build and publish Intel Mac release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-intel:
+    name: Build x86_64 macOS app and publish release
+    runs-on: macos-15-intel
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build Intel-only SnowTale.app
+        env:
+          ARCHS: intel
+        run: |
+          set -euo pipefail
+          zsh make-app.sh "$RUNNER_TEMP/apps"
+          APP="$RUNNER_TEMP/apps/SnowTale.app"
+          mkdir -p dist
+          ARCHS_BUILT="$(lipo -archs "$APP/Contents/MacOS/WinterIsComing")"
+          echo "Built architectures: $ARCHS_BUILT"
+          echo "$ARCHS_BUILT" | grep -q "x86_64"
+          if echo "$ARCHS_BUILT" | grep -q "arm64"; then
+            echo "Intel release unexpectedly contains arm64." >&2
+            exit 1
+          fi
+          ditto -c -k --sequesterRsrc --keepParent "$APP" dist/SnowTale-1.8.0-Intel.zip
+          hdiutil create -volname "SnowTale Intel" -srcfolder "$APP" -ov -format UDZO dist/SnowTale-1.8.0-Intel.dmg
+          shasum -a 256 dist/* > dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.8.0
+          name: Kar Fırtınası++ v1.8.0 — Intel Mac
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          overwrite_files: true
+          files: |
+            dist/SnowTale-1.8.0-Intel.dmg
+            dist/SnowTale-1.8.0-Intel.zip
+            dist/SHA256SUMS.txt

@@ -10,12 +10,27 @@ APP="$DEST/SnowTale.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Music"
 
-swiftc -O -target arm64-apple-macos13.0 -Xlinker -dead_strip Sources/*.swift -o "$APP/Contents/MacOS/WinterIsComing_arm64"
-swiftc -O -target x86_64-apple-macos13.0 -Xlinker -dead_strip Sources/*.swift -o "$APP/Contents/MacOS/WinterIsComing_x86_64"
-lipo -create -output "$APP/Contents/MacOS/WinterIsComing" \
-    "$APP/Contents/MacOS/WinterIsComing_arm64" \
-    "$APP/Contents/MacOS/WinterIsComing_x86_64"
-rm -f "$APP/Contents/MacOS/WinterIsComing_arm64" "$APP/Contents/MacOS/WinterIsComing_x86_64"
+ARCHS="${ARCHS:-universal}"
+case "$ARCHS" in
+    intel|x86_64)
+        swiftc -O -target x86_64-apple-macos13.0 -Xlinker -dead_strip Sources/*.swift -o "$APP/Contents/MacOS/WinterIsComing"
+        ;;
+    arm64)
+        swiftc -O -target arm64-apple-macos13.0 -Xlinker -dead_strip Sources/*.swift -o "$APP/Contents/MacOS/WinterIsComing"
+        ;;
+    universal)
+        swiftc -O -target arm64-apple-macos13.0 -Xlinker -dead_strip Sources/*.swift -o "$APP/Contents/MacOS/WinterIsComing_arm64"
+        swiftc -O -target x86_64-apple-macos13.0 -Xlinker -dead_strip Sources/*.swift -o "$APP/Contents/MacOS/WinterIsComing_x86_64"
+        lipo -create -output "$APP/Contents/MacOS/WinterIsComing" \
+            "$APP/Contents/MacOS/WinterIsComing_arm64" \
+            "$APP/Contents/MacOS/WinterIsComing_x86_64"
+        rm -f "$APP/Contents/MacOS/WinterIsComing_arm64" "$APP/Contents/MacOS/WinterIsComing_x86_64"
+        ;;
+    *)
+        echo "ARCHS değeri universal, intel/x86_64 veya arm64 olmalı." >&2
+        exit 2
+        ;;
+esac
 strip -x "$APP/Contents/MacOS/WinterIsComing"
 
 if [ -d "assets/music" ]; then
@@ -44,7 +59,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.7.0</string>
+	<string>1.8.0</string>
 	<key>CFBundleVersion</key>
 	<string>1.7.0</string>
 	<key>CFBundleDevelopmentRegion</key>
@@ -68,5 +83,5 @@ PLIST
 xattr -cr "$APP" >/dev/null 2>&1 || true
 codesign --force --deep --sign - --identifier "com.snowtale.desktop" "$APP" >/dev/null 2>&1 || true
 
-echo "❄︎ Evrensel uygulama oluşturuldu (macOS 13.0+ · Apple Silicon + Intel): $APP"
+echo "❄︎ Uygulama oluşturuldu (macOS 13.0+ · $ARCHS): $APP"
 echo "   Uygulamayı çift tıklayın veya open \"$APP\" komutuyla başlatın."

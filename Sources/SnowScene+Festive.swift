@@ -399,7 +399,7 @@ extension SnowScene {
             }
             let node = makeChristmasTree(scale: 0.92, phase: Double.random(in: 0...2.5))
             node.position = CGPoint(x: x, y: 2)
-            node.setScale(0.1)
+            node.setScale(0.1 * Cfg.treeSizeScale)
             treeRoot.addChild(node)
             tr = ChristmasTree(node: node, onDock: false, anchorFrac: x / max(1, size.width), baseScale: 0.92, x: x, y: 2)
         }

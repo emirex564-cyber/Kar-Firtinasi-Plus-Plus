@@ -263,15 +263,15 @@ extension SnowScene {
         helper.position = CGPoint(x: -40, y: 88)
         helper.zPosition = 30
         holidayRoot.addChild(helper)
-        helper.run(.sequence([
-            .group([
-                .moveTo(x: size.width + 60, y: 88, duration: 12),
-                .sequence([
-                    .scale(to: 1.12, duration: 0.45),
-                    .scale(to: 0.94, duration: 0.45)
+        helper.run(SKAction.sequence([
+            SKAction.group([
+                SKAction.moveBy(x: size.width + 100, y: 0, duration: 12),
+                SKAction.sequence([
+                    SKAction.scale(to: 1.12, duration: 0.45),
+                    SKAction.scale(to: 0.94, duration: 0.45)
                 ])
             ]),
-            .removeFromParent()
+            SKAction.removeFromParent()
         ]))
     }
 }
